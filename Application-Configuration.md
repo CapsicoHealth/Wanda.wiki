@@ -1,4 +1,19 @@
-The main application file is called WebBasics.config.json and looks like this:
+The main application file is called WebBasics.config.json and is composed of the following sections:
+- *email*: configure email connectivity for administrative emails sent by the frameworks (e.g., password reset).
+- *sessionConfig*: configure how sessions are managed (e.g., timeouts, failed login policies...).
+- *passwordRules*: configure password rules.
+- *hostName*: the host name of the site, which is used for link generation.
+- *appPath*: the path for the web component of the site.
+- *appName*: the name of the main app/site.
+- *homePagePath*: the path to the site's main home page.
+- *resetEmailText*: the text of the email when a password reset is requested.
+- *inviteEmailText*: the text of the email when a invitation to register is sent.
+- *lookAndFeel*: basic controls for the look and feel of apps.
+- *eulas*: configuration of EULA screens.
+- *beacon*: configuration of beacons and beacon bits.
+- *extras*: flexible and extensible configuration capabilities.
+
+
 ```json
 { "email": { "smtp":"smtp.somedomain.com:587:starttls"
             ,"userId":"notifications@somedomain.com", "pswd":"xxx"

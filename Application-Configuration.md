@@ -1,5 +1,5 @@
 The main application file is called WebBasics.config.json and is composed of the following sections:
-- *email*: configure email connectivity for administrative emails sent by the frameworks (e.g., password reset).
+- **email**: configure email connectivity for administrative emails sent by the frameworks (e.g., password reset).
 - *sessionConfig*: configure how sessions are managed (e.g., timeouts, failed login policies...).
 - *passwordRules*: configure password rules.
 - *hostName*: the host name of the site, which is used for link generation.

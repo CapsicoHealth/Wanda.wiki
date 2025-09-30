@@ -36,4 +36,6 @@ sequenceDiagram
     end
     destroy PAYMENT
     WandaLogin->>PAYMENT: Payment completed
+
+
 ```

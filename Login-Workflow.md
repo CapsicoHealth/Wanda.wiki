@@ -17,14 +17,23 @@ sequenceDiagram
         Password->>Browser: Password expired, an email was sent to reset
     end
     destroy Password
+    WandaLogin->>Password: Password validation completed
 
     create participant EULA
-    WandaLogin->>EULA: Validate Password
+    WandaLogin->>EULA: Validate EULA
     alt EULA required?
-        Password->>Browser: Invalid ID Or Password
-    else Did the password expire?
-        Password->>Browser: Password expired, an email was sent to reset
-    else Check password rules
-        Password->>Browser: Password expired, an email was sent to reset
+        EULA->>Browser: Accept EULA
+        Browser->>WandaLogin: svc/Login?eula
     end
+    destroy EULA
+    WandaLogin->>EULA: EULA accepted
+
+    create participant PAYMENT
+    WandaLogin->>PAYMENT: Payment processing
+    alt PAYMENT required?
+        PAYMENT->>Browser: Pick a plan
+        Browser->>WandaLogin: svc/Login?eula
+    end
+    destroy PAYMENT
+    WandaLogin->>PAYMENT: Payment completed
 ```

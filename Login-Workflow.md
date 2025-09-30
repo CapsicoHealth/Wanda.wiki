@@ -2,14 +2,29 @@ Wanda implements a rich login work flow, including support for password manageme
 
 ```mermaid
 sequenceDiagram
-        actor User
-        actor Browser
-        actor Wanda
-        actor Wanda - Login
-        actor Wanda - Password
-        actor Wanda - Payment
-        actor Wanda - Payment
-        Alice->>Bob: Hi Bob
-        Bob->>Alice: Hi Alice
+    participant Browser
+    participant WandaLogin
+    Browser->>Browser: User clicks the login button
+    Browser->>WandaLogin: svc/Login?email&pswd
+    
+    create participant Password
+    WandaLogin->>Password: Validate Password
+    alt Invalid ID or password
+        Password->>Browser: Invalid ID Or Password
+    else Did the password expire?
+        Password->>Browser: Password expired, an email was sent to reset
+    else Check password rules
+        Password->>Browser: Password expired, an email was sent to reset
+    end
+    destroy Password
 
+    create participant EULA
+    WandaLogin->>EULA: Validate Password
+    alt EULA required?
+        Password->>Browser: Invalid ID Or Password
+    else Did the password expire?
+        Password->>Browser: Password expired, an email was sent to reset
+    else Check password rules
+        Password->>Browser: Password expired, an email was sent to reset
+    end
 ```

@@ -6,7 +6,7 @@ Wanda implements a rich login work flow, including support for password manageme
 
 ## Wanda configuration
 - Login rules
-    ```json
+     ```json
      ,"sessionConfig": {
          "loginOrResetAttempts": 3    // max number of consecutive login or password reset attempts
         ,"withinMins"          : 3    // ...Within a maximum number of minutes...

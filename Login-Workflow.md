@@ -32,10 +32,17 @@ sequenceDiagram
     WandaLogin->>PAYMENT: Payment processing
     alt PAYMENT required?
         PAYMENT->>Browser: Pick a plan
-        Browser->>WandaLogin: svc/Login?eula
+        Browser->>Browser: User picks a plan
+        Browser->>Browser: User reviews invoice
+        Browser->>Browser: User initiates payment
+        Browser->>Payment: svc/payments/create-order?paymentProvider&planCode&period&currency
+        create participant PAYPAL
+        PAYMENT->>PAYPAL:paypal/v2/checkout/orders
+        PAYPAL->>Browser:orderId
+        Browser->>WandaLogin: svc/Login?planRefnum
+        destroy PAYPAL
+        WandaLogin->>PAYPAL: Payment completed
     end
     destroy PAYMENT
     WandaLogin->>PAYMENT: Payment completed
-
-
 ```

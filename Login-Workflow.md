@@ -6,18 +6,18 @@ Wanda implements a rich login work flow, including support for password manageme
 
 ## Wanda configuration
 - Login rules
-```json
- ,"sessionConfig": {
-        "loginOrResetAttempts": 3    // max number of consecutive login or password reset attempts
-       ,"withinMins"          : 3    // ...Within a maximum number of minutes...
-       ,"lockForMins"         : 1    // ...Causes login to be locked for some number of minutes.
-       ,"failedLoginCycle"    : 2    // If the login fails after 2 such cycles...
-       ,"lockForeverDays"     : 9999 // ...Lock account for number of days. 
-       ,"resetCodeExpiryMins" : 60   // Reset password token expiry timeframe in minutes.
-       ,"passwordExpiryDays"  : 365  // Password expiry timeframe in days.
-       ,"maxPswdHistory"      : 5    // Number of passwords to keep in history to prevent reuse.
-   }
-```
+    ```json
+     ,"sessionConfig": {
+         "loginOrResetAttempts": 3    // max number of consecutive login or password reset attempts
+        ,"withinMins"          : 3    // ...Within a maximum number of minutes...
+        ,"lockForMins"         : 1    // ...Causes login to be locked for some number of minutes.
+        ,"failedLoginCycle"    : 2    // If the login fails after 2 such cycles...
+        ,"lockForeverDays"     : 9999 // ...Lock account for number of days. 
+        ,"resetCodeExpiryMins" : 60   // Reset password token expiry timeframe in minutes.
+        ,"passwordExpiryDays"  : 365  // Password expiry timeframe in days.
+        ,"maxPswdHistory"      : 5    // Number of passwords to keep in history to prevent reuse.
+       }
+     ```
 - Password rules
  ,"passwordRules": [
      {"rule":".{8,}"    , "description":"A minimum of 8 characters." }

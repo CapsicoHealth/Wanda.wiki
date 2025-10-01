@@ -19,13 +19,14 @@ Wanda implements a rich login work flow, including support for password manageme
        }
      ```
 - Password rules
- ,"passwordRules": [
-     {"rule":".{8,}"    , "description":"A minimum of 8 characters." }
-    ,{"rule":".*[A-Z].*", "description":"At least one uppercase character." }
-    ,{"rule":".*[a-z].*", "description":"At least one lowercase character." }
-    ,{"rule":".*\\W.*"  , "description":"At least one non alpha-numeric character." }
-    ]
-```
+     ```json
+     ,"passwordRules": [
+          {"rule":".{8,}"    , "description":"A minimum of 8 characters." }
+         ,{"rule":".*[A-Z].*", "description":"At least one uppercase character." }
+         ,{"rule":".*[a-z].*", "description":"At least one lowercase character." }
+         ,{"rule":".*\\W.*"  , "description":"At least one non alpha-numeric character." }
+       ]
+     ```
 
 ```mermaid
 sequenceDiagram

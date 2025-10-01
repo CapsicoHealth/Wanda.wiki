@@ -5,7 +5,7 @@ Wanda implements a rich login work flow, including support for password manageme
   - a user may be required to pick a plan and make a payment
 
 ## Wanda configuration
-- Login rules
+- Login rules determine how many times and for how long a user is allowed to attempts a login or a password reset unsuccessfully, and under what conditions an account might be locked.
      ```json
      ,"sessionConfig": {
          "loginOrResetAttempts": 3    // max number of consecutive login or password reset attempts
@@ -18,7 +18,7 @@ Wanda implements a rich login work flow, including support for password manageme
         ,"maxPswdHistory"      : 5    // Number of passwords to keep in history to prevent reuse.
        }
      ```
-- Password rules
+- Password rules are simple regular expressions that specify password requirements. This drives server-side validation, but also client-side UX by displaying the rules met while users set their password.
      ```json
      ,"passwordRules": [
           {"rule":".{8,}"    , "description":"A minimum of 8 characters." }
@@ -28,6 +28,7 @@ Wanda implements a rich login work flow, including support for password manageme
        ]
      ```
 
+## Technical Login workflow
 ```mermaid
 sequenceDiagram
     participant Browser

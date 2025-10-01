@@ -28,21 +28,26 @@ sequenceDiagram
     destroy EULA
     WandaLogin->>EULA: EULA accepted
 
-    create participant PAYMENT
-    WandaLogin->>PAYMENT: Payment processing
     alt PAYMENT required?
+        create participant PAYMENT
+        WandaLogin->>PAYMENT: Payment processing
         PAYMENT->>Browser: Pick a plan
         Browser->>Browser: User picks a plan
         Browser->>Browser: User reviews invoice
         Browser->>Browser: User initiates payment
-        Browser->>Payment: svc/payments/create-order?paymentProvider&planCode&period&currency
+        Browser->>PAYMENT: svc/payments/create-order?paymentProvider&planCode&period&currency
         create participant PAYPAL
-        PAYMENT->>PAYPAL:paypal/v2/checkout/orders
-        PAYPAL->>Browser:orderId
-        Browser->>WandaLogin: svc/Login?planRefnum
+        PAYMENT->>PAYPAL: paypal/v2/checkout/orders
+        PAYPAL->>Browser: orderId
+        Browser->>Browser: User submits order
+        Browser->>PAYMENT: svc/payments/capture-order?orderId
+        PAYMENT->>PAYPAL: paypal/v2/checkout/orders/${orderId}/capture
         destroy PAYPAL
-        WandaLogin->>PAYPAL: Payment completed
+        PAYPAL->>PAYMENT: status,transactionId
+        destroy PAYMENT
+        PAYMENT->>Browser: status,transactionId,orderId,planRefnum...
     end
-    destroy PAYMENT
-    WandaLogin->>PAYMENT: Payment completed
+    Browser->>WandaLogin: svc/Login?planRefnum&orderId&transactionId
+    WandaLogin->>WandaLogin: authenticated session
+    WandaLogin->>Browser: redirect to home page
 ```

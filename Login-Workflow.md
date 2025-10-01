@@ -27,7 +27,29 @@ Wanda implements a rich login work flow, including support for password manageme
          ,{"rule":".*\\W.*"  , "description":"At least one non alpha-numeric character." }
        ]
      ```
-
+- EULA rules specify whether or not users are required to accept a EULA (End User License Agreement). Multiple EULAs may be available based on a variety of conditions.
+     ```json
+      ,"eulas": [
+          { "name":"Full Product EULA"
+           ,"descr":"Full legal product-level EULA for the platform"
+           ,"url":"/static/html/eula.myproduct.full.html"
+           ,"activations":[
+               { "tenantName":""
+                ,"renewalDays":"1"
+               }
+             ]
+          }
+         ,{ "name":"Short Mini-Product EULA"
+           ,"descr":"Short EULA for the mini product platform"
+           ,"url":"/static/html/eula.myproduct.mini.html"
+           ,"activations":[
+               { "tenantName":""
+                ,"renewalDays":"0"
+               }
+             ]
+          }
+        ]   
+     ```
 ## Technical Login workflow
 ```mermaid
 sequenceDiagram

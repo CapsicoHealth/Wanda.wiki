@@ -5,6 +5,7 @@ Wanda implements a rich login work flow, including support for password manageme
   - a user may be required to pick a plan and make a payment
 
 ## Wanda configuration
+
 - Login rules determine how many times and for how long a user is allowed to attempts a login or a password reset unsuccessfully, and under what conditions an account might be locked.
      ```json
      ,"sessionConfig": {
@@ -18,6 +19,7 @@ Wanda implements a rich login work flow, including support for password manageme
         ,"maxPswdHistory"      : 5    // Number of passwords to keep in history to prevent reuse.
        }
      ```
+
 - Password rules are simple regular expressions that specify password requirements. This drives server-side validation, but also client-side UX by displaying the rules met while users set their password.
      ```json
      ,"passwordRules": [
@@ -27,19 +29,20 @@ Wanda implements a rich login work flow, including support for password manageme
          ,{"rule":".*\\W.*"  , "description":"At least one non alpha-numeric character." }
        ]
      ```
+
 - EULA rules specify whether or not users are required to accept a EULA (End User License Agreement). Multiple EULAs may be available based on a variety of conditions.
      ```json
       ,"eulas": [
-          { "name":"Full Product EULA"
-           ,"descr":"Full legal product-level EULA for the platform"
-           ,"url":"/static/html/eula.myproduct.full.html"
-           ,"activations":[
-               { "tenantName":""
-                ,"renewalDays":"1"
+          { "name":"Full Product EULA"                                 // Name/Label for the EULA
+           ,"descr":"Full legal product-level EULA for the platform"   // Description
+           ,"url":"/static/html/eula.myproduct.full.html"              // URL to static plain HTML fragment file
+           ,"activations":[                                            // Activation rules, per tenant (tenantName must be unique)
+               { "tenantName":""                                       // Specific tenant or site-side (empty string value)
+                ,"renewalDays":"365"                                   // how often, in days, does the EULA need to be re-accepted. 0 means never.
                }
              ]
           }
-         ,{ "name":"Short Mini-Product EULA"
+         ,{ "name":"Short Mini-Product EULA"                           // name and url must be unique
            ,"descr":"Short EULA for the mini product platform"
            ,"url":"/static/html/eula.myproduct.mini.html"
            ,"activations":[
@@ -50,6 +53,20 @@ Wanda implements a rich login work flow, including support for password manageme
           }
         ]   
      ```
+
+- Payment can define multiple "providers"
+     ```json
+      ,"paymentSystem": [
+          { "id":"paypal"     
+           ,"clientId": "xxx"
+           ,"secret": "xxx"
+           ,"sandbox": true|false
+          }
+        ]
+     ```
+
+
+
 ## Technical Login workflow
 ```mermaid
 sequenceDiagram

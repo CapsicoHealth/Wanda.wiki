@@ -4,7 +4,7 @@ Wanda implements a rich login work flow, including support for password manageme
   - a user may be required to accept a EULA
   - a user may be required to pick a plan and make a payment
 
-##Wanda configuration
+## Wanda configuration
 - Login rules
 ```json
  ,"sessionConfig": {

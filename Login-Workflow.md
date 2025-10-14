@@ -54,17 +54,48 @@ Wanda implements a rich login work flow, including support for password manageme
         ]   
      ```
 
+- Guest registration rules:
+     ```json
+      ,"guestRegistration": {
+          // Type of guest registration: PLAIN | PROMO | NONE ?
+          "type": "PROMO" // PROMO"
+         ,"defaultPromoCode":"ABC_123"    // Default PromoCode for users who self-register without a link
+         ,"buttonLabel": "Register"       // The label for the "register" button. Could be "free trial" for example of a default promo
+                                          // is set up with a free trial etc...
+         // default apps if PLAIN guest registrations, and ignored otherwise as promo codes include apps definitions
+         ,"defaultApps":[
+             { "id":"App1"  , "preApproved":true  }
+            ,{ "id":"App2"  , "preApproved":true  }
+            ,{ "id":"App3"  , "preApproved":true  }
+           ]
+         ,"tenantIds":[                   // list of tenant(s) guest users get access to by default, if any
+           ]
+         ,"excludedDomains":[             // list of domains users cannot register from (their emails)
+              "gmail.com","googlemail.com","yahoo.com","ymail.com","outlook.com","hotmail.com","live.com","msn.com","aol.com"
+             ,"icloud.com","me.com","mail.com","gmx.com","gmx.net","zoho.com","proton.me","protonmail.com","tutanota.com"
+             ,"fastmail.com","hushmail.com","yandex.ru","yandex.com","qq.com","163.com","126.com","yeah.net","rediffmail.com"
+             ,"mailinator.com","temp-mail.org","guerrillamail.com","10minutemail.com","throwawaymail.com","getnada.com"
+             ,"yopmail.com","trashmail.com","fakemail.net","sharklasers.com"
+           ]
+        }
+     ```
+
 - Payment can define multiple "providers"
      ```json
-      ,"paymentSystem": [
-          { "id":"paypal"     
-           ,"clientId": "xxx"
-           ,"secret": "xxx"
-           ,"sandbox": true|false
+      ,"paymentSystems": [
+          { "id":"paypal"
+           ,"sandbox": {
+               "clientId": "xxxxx"
+              ,"secret": "xxxxx"
+             }
+           ,"prod": {
+               "clientId": "xxxxx"
+              ,"secret": "xxxxx"
+             }
+           ,"sandboxMode": true
           }
         ]
      ```
-
 
 
 ## Technical Login workflow

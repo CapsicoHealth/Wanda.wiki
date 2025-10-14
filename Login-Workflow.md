@@ -96,7 +96,9 @@ Wanda implements a rich login work flow, including support for password manageme
           }
         ]
      ```
-
+<BR>
+<BR>
+<BR>
 
 ## Technical Login workflow
 ```mermaid
